@@ -1,21 +1,21 @@
-"""Write the one-line Friday-deploy joke to entry.txt."""
+"""Emit the Friday-deploy one-liner as entry.txt."""
 
 import os
-from pathlib import Path
 
-ENTRY = (
-    "I deployed on Friday, so my weekend is now just 'rollback' "
-    "written in three different fonts."
+LINE = (
+    "I deployed on Friday, so my weekend is now just "
+    "'rollback' written in three different fonts."
 )
 
 
-def main() -> None:
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    target = output_dir / "entry.txt"
-    target.write_text(ENTRY, encoding="utf-8")
-    print(f"wrote {target.name} ({len(ENTRY)} characters)")
+def emit() -> None:
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    path = os.path.join(folder, "entry.txt")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(LINE)
+    print(f"wrote entry.txt ({len(LINE)} characters)")
 
 
 if __name__ == "__main__":
-    main()
+    emit()
